@@ -54,15 +54,6 @@ python src/depth_video_tool.py
 scripts\build-exe.bat
 ```
 
-## 原理
-
-1. 每一帧经 Depth Anything V2 Small（量化 ONNX，CPU 推理）得到原始深度图。
-2. 深度图归一化（1.5–99 百分位）、轻微模糊、再经一条柔和曲线整形，让近处保持白色，同时保留中段深度的细节。
-3. 光流（Farneback，四分之一分辨率）把上一帧的深度 warp 到当前帧，按 78% 新帧 / 22% 上一帧融合，消除闪烁。
-4. ffmpeg 把深度视频与原音频（AAC，192k）混流，写出 `*_depth.mp4`（H.264，CRF 17，faststart）。
-
-ffmpeg 查找顺序：先找系统 PATH 里的 `ffmpeg`，没有则用 EXE 内置的版本（经 `imageio-ffmpeg` 提供）。
-
 ## 说明
 
 - 首次运行会从 Hugging Face 下载 Depth Anything V2 模型（约 27 MB），缓存在程序旁边。

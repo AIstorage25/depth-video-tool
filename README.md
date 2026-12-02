@@ -54,15 +54,6 @@ Build the Windows EXE yourself:
 scripts\build-exe.bat
 ```
 
-## How it works
-
-1. Each frame is run through Depth Anything V2 Small (quantized ONNX, CPU) to get a raw depth map.
-2. The map is normalized (1.5–99th percentile), lightly blurred, and shaped with a gentle curve so near objects stay white while mid-depth detail survives.
-3. Optical flow (Farneback, quarter resolution) warps the previous frame's depth onto the current frame and blends it in (78% new / 22% warped), removing flicker.
-4. ffmpeg muxes the depth video with the original audio track (AAC, 192k) and writes `*_depth.mp4` (H.264, CRF 17, faststart).
-
-ffmpeg resolution order: system `ffmpeg` on PATH first, otherwise the copy bundled with the EXE (via `imageio-ffmpeg`).
-
 ## Notes
 
 - First run downloads the Depth Anything V2 model (~27 MB) from Hugging Face and caches it next to the program.
