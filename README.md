@@ -19,7 +19,7 @@ Convert videos to grayscale depth videos (near = white, far = black) while keepi
 3. 点击“添加视频”选择文件，再点“开始转换”。
 4. 输出写在原视频所在目录，命名为 `原文件名_depth.mp4`。
 
-前置要求：电脑上装好 FFmpeg 并加入系统 PATH（装一次就行，转换时靠它混流音频）。
+无需安装任何东西：ffmpeg 已内置在 EXE 里，下载即用。
 
 ## 源码运行（开发者）
 
@@ -43,7 +43,7 @@ Convert videos to grayscale depth videos (near = white, far = black) while keepi
 ## 依赖
 
 - Python 3.10+（仅源码运行时需要）
-- FFmpeg（加入 PATH）
+- FFmpeg（已内置在 EXE 里；从源码运行时由 imageio-ffmpeg 提供后备）
 - Python 包见 `requirements.txt`：numpy、opencv-python-headless、onnxruntime
 
 ## License

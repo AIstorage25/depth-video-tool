@@ -25,10 +25,19 @@ def ensure_model(log):
     urllib.request.urlretrieve(MODEL_URL, MODEL_PATH)
 
 
-def make_depth_video(src, log):
-    ffmpeg = shutil.which("ffmpeg")
-    if not ffmpeg:
+def get_ffmpeg():
+    found = shutil.which("ffmpeg")
+    if found:
+        return found
+    try:
+        import imageio_ffmpeg
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
         raise RuntimeError("找不到 ffmpeg。请先安装 ffmpeg 并加入系统 PATH。")
+
+
+def make_depth_video(src, log):
+    ffmpeg = get_ffmpeg()
     ensure_model(log)
     cap = cv2.VideoCapture(src)
     if not cap.isOpened():
