@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+models/
+.build/
+build/
+dist/
+release/
+*.exe
+*.spec
+*.mp4
+*.mov
+*.m4v
+*.avi
+*.mkv
+*_depth_noaudio_temp.mp4
+outputs/
