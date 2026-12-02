@@ -15,3 +15,7 @@ release/
 *.mkv
 *_depth_noaudio_temp.mp4
 outputs/
+
+# Demo assets shown in the README (do not ignore)
+!assets/*.mp4
+!assets/*.gif
