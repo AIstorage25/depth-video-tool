@@ -12,13 +12,20 @@ Convert videos to grayscale depth videos (near = white, far = black) while keepi
 - 灰度曲线保留近景白色与中景层次
 - 输出自动混流原视频音频
 
-## 使用
+## 使用（推荐：直接用 EXE，什么都不用装）
 
-1. 安装 Python 3.10+ 和 FFmpeg，并把 `ffmpeg` 加入系统 PATH。
-2. 源码运行：双击 `scripts/run-from-source.bat`（首次会自动安装依赖）。
-3. 或直接用打包好的 EXE：见 [Releases](https://github.com/AIstorage25/depth-video-tool/releases)。
-4. 点击“添加视频”选择文件，再点“开始转换”。
-5. 输出写在原视频所在目录，命名为 `原文件名_depth.mp4`。
+1. 到 [Releases](https://github.com/AIstorage25/depth-video-tool/releases) 下载 `DepthVideoTool.exe`，双击运行。
+2. 首次运行会自动下载 Depth Anything V2 模型（约 27 MB）。
+3. 点击“添加视频”选择文件，再点“开始转换”。
+4. 输出写在原视频所在目录，命名为 `原文件名_depth.mp4`。
+
+前置要求：电脑上装好 FFmpeg 并加入系统 PATH（装一次就行，转换时靠它混流音频）。
+
+## 源码运行（开发者）
+
+1. 安装 Python 3.10+。
+2. 双击 `scripts/run-from-source.bat`（首次会自动安装依赖）。
+3. 或手动：`pip install -r requirements.txt`，再跑 `python src/depth_video_tool.py`。
 
 ## 从源码打包 EXE
 
@@ -35,7 +42,7 @@ Convert videos to grayscale depth videos (near = white, far = black) while keepi
 
 ## 依赖
 
-- Python 3.10+
+- Python 3.10+（仅源码运行时需要）
 - FFmpeg（加入 PATH）
 - Python 包见 `requirements.txt`：numpy、opencv-python-headless、onnxruntime
 

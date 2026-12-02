@@ -1,8 +1,7 @@
 通用深度视频转换工具
 
-使用方法：
-1. 源码运行：双击 scripts\run-from-source.bat（首次自动安装依赖）。
-   也可以直接用打包好的 EXE，见 GitHub Releases。
+使用方法（推荐）：
+1. 下载 DepthVideoTool.exe（见 GitHub Releases），双击运行。
 2. 点击“添加视频”，选择一个或多个视频。
 3. 点击“开始转换”。
 4. 输出文件生成在原视频旁边，文件名为“原文件名_depth.mp4”。
@@ -11,4 +10,5 @@
 - 首次运行会自动下载 Depth Anything V2 深度估计模型（约 27 MB）。
 - 输出为灰度深度视频：近处偏白，远处偏黑。
 - 保留原视频构图、帧率和音频。
-- 需要电脑已安装 ffmpeg，并将 ffmpeg 加入系统 PATH。
+- 需要电脑已安装 ffmpeg，并将 ffmpeg 加入系统 PATH（装一次就行）。
+- 想从源码运行或自己打包，见 README。
